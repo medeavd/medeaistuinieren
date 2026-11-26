@@ -9,6 +9,10 @@
   font-style: normal;
 }
 
+@media(width>40em) {
+ grid-template-columns: 15fr 19fr;
+}
+
 /**************************
 * MARK: Custom properties
 **************************/
@@ -54,7 +58,13 @@ footer {
 **************************/
 
 main {
+	max-width: 30em;
+	margin: auto;
+	display: grid;
+	gap: var(--whitespace-s);
+	grid-template-columns: repeat(auto-fit, minmax(15em, 1fr));
 }
+
 
 /**************************
 * MARK: Section ...
