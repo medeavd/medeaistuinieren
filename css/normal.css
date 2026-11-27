@@ -9,63 +9,253 @@
   font-style: normal;
 }
 
-@media(width>40em) {
- grid-template-columns: 15fr 19fr;
+@font-face {
+  font-family: "Fredoka";
+  src: url(../fonts/Fredoka-Regular.ttf);
+  font-weight: 400;
+  font-style: normal;
 }
+
+@font-face {
+  font-family: "Fredoka";
+  src: url(../fonts/Fredoka-Bold.ttf);
+  font-weight: 700;
+  font-style: bold;
+}
+
 
 /**************************
 * MARK: Custom properties
 **************************/
 
-html {
-  color-scheme: light dark;
+:root {
+  --white: #F2F0E4;
+  --yellow: #D99311;
+  --brown: #73542F;
+  --blue: #AFCBBA;
+  --red: #BF1717;
+  --sand: #E8DDC9;
+  --cream: #F3E2C2;
+
+  --whitespace-s: 1em;
+  --whitespace-m: 2em;
 }
+
 
 /**************************
 * MARK: Algemene Styling
 **************************/
 
-*,
-*::after,
-*::before {
-  box-sizing: border-box;
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--brown);
+  font-family: "Comic Relief", system-ui;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Fredoka", sans-serif;
 }
 
 img {
   max-width: 100%;
+  display: block;
 }
 
-body {
-  font-family: "Comic Relief", system-ui;
+a {
+  color: var(--red);
 }
+
 
 /**************************
 * MARK: Header
 **************************/
 
 header {
+  background: var(--blue);
+  padding: var(--whitespace-s);
 }
+
+header h1 {
+  text-align: center;
+  font-size: 2.5em;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--whitespace-m);
+  list-style: none;
+  padding: 0;
+}
+
+nav a {
+  color: var(--brown);
+  text-decoration: none;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+}
+
 
 /**************************
 * MARK: Footer
 **************************/
 
 footer {
+  background: var(--brown);
+  color: var(--white);
+  text-align: center;
+  padding: var(--whitespace-m);
 }
+
 
 /**************************
 * MARK: Main
 **************************/
 
 main {
-	max-width: 30em;
-	margin: auto;
-	display: grid;
-	gap: var(--whitespace-s);
-	grid-template-columns: repeat(auto-fit, minmax(15em, 1fr));
+  max-width: 60em;
+  margin: auto;
+  padding: var(--whitespace-s);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--whitespace-m);
+}
+
+main>article {
+  padding: var(--whitespace-s);
+  border-bottom: 2px solid var(--yellow);
+}
+
+main>article h2 {
+  color: var(--red);
+}
+
+main>article:nth-of-type(1) {
+  position: relative;
+  background: var(--yellow);
+  padding: var(--whitespace-m);
+  max-width: 22em;
+  margin: 2em 1em 3em;
+  transform: rotate(-2deg);
+  box-shadow: 5px 7px 12px rgba(0, 0, 0, 0.2);
+}
+
+
+/* roode sticker bij de sticky note  */
+
+main>article:nth-of-type(1)::before {
+  content: "";
+  position: absolute;
+  width: 5em;
+  height: 1.5em;
+  background: var(--red);
+  top: -0.6em;
+  left: 40%;
+  transform: rotate(-35deg);
+}
+
+main>article:nth-of-type(1) h2 {
+  color: var(--brown);
+  font-size: 1.6em;
+}
+
+main>article:nth-of-type(1) p {
+  line-height: 1.6;
+}
+
+main>article:nth-of-type(3) {
+  background: var(--blue);
+  padding: var(--whitespace-m);
 }
 
 
 /**************************
 * MARK: Section ...
 **************************/
+
+main>section {
+  background: var(--blue);
+  padding: var(--whitespace-m);
+}
+
+main>section h2 {
+  color: var(--brown);
+}
+
+main>section ul {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5em;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+main>section li article {
+  max-width: 24em;
+  margin: auto;
+  padding: 1em;
+  background: var(--white);
+  display: grid;
+  gap: 0.5em;
+}
+
+main>section li img {
+  width: 100%;
+  height: auto;
+}
+
+main>section li:nth-of-type(2) article {
+  background: var(--sand);
+}
+
+main>section li:nth-of-type(3) article {
+  background: var(--cream);
+}
+
+main>section li h3 {
+  color: var(--red);
+  margin-bottom: 0;
+}
+
+main>section li p {
+  margin-top: 0;
+}
+
+main>section li a {
+  font-weight: bold;
+}
+
+
+/**************************
+* MARK: Responsive
+**************************/
+
+@media (width > 40em) {
+  main {
+    grid-template-columns: 15fr 19fr;
+  }
+
+  main>article:nth-of-type(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  main>article:nth-of-type(2) {
+    grid-column: 2;
+  }
+
+  main>article:nth-of-type(3),
+  main>section {
+    grid-column: 1 / -1;
+  }
+
+  main>section ul {
+    grid-template-columns: repeat(auto-fit, minmax(16em, 1fr));
+  }
+}
