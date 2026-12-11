@@ -20,13 +20,21 @@
   font-family: "Fredoka";
   src: url(../fonts/Fredoka-Bold.ttf);
   font-weight: 700;
-  font-style: bold;
+  font-style: normal;
 }
 
 
 /**************************
 * MARK: Custom properties
 **************************/
+
+html {
+  font-family: system-ui;
+  --bg-invalid: #F2D5D5;
+  --bg-valid: #E1E9D8;
+  --highlight-valid: #526B50;
+  --highlight-invalid: #BF1717;
+}
 
 :root {
   --white: #F2F0E4;
@@ -36,6 +44,7 @@
   --red: #BF1717;
   --sand: #E8DDC9;
   --cream: #F3E2C2;
+  --pink: #E8BFC1;
 
   --whitespace-s: 1em;
   --whitespace-m: 2em;
@@ -77,6 +86,10 @@ a {
 header {
   background: var(--blue);
   padding: var(--whitespace-s);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(.5em);
 }
 
 header h1 {
@@ -98,6 +111,16 @@ nav a {
   text-decoration: none;
   font-family: "Fredoka", sans-serif;
   font-weight: 700;
+}
+
+nav a:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 5px;
+}
+
+nav a:hover {
+  color: var(--red);
+  text-decoration: underline;
 }
 
 
@@ -124,7 +147,30 @@ main {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--whitespace-m);
+  grid-template-areas:
+    "fotovannara"
+    "biografie"
+    "japansepopart"
+    "kunstwerken";
 }
+
+#fotovannara {
+  grid-area: fotovannara;
+}
+
+#biografie {
+  grid-area: biografie;
+}
+
+#japansepopart {
+  grid-area: japansepopart;
+}
+
+#kunstwerken {
+  grid-area: kunstwerken;
+}
+
+
 
 main>article {
   padding: var(--whitespace-s);
@@ -135,7 +181,9 @@ main>article h2 {
   color: var(--red);
 }
 
-main>article:nth-of-type(1) {
+#fotovannara {
+  grid-area: fotovannara;
+  align-self: start;
   position: relative;
   background: var(--yellow);
   padding: var(--whitespace-m);
@@ -148,7 +196,7 @@ main>article:nth-of-type(1) {
 
 /* roode sticker bij de sticky note  */
 
-main>article:nth-of-type(1)::before {
+#fotovannara::before {
   content: "";
   position: absolute;
   width: 5em;
@@ -157,18 +205,20 @@ main>article:nth-of-type(1)::before {
   top: -0.6em;
   left: 40%;
   transform: rotate(-35deg);
+  opacity: 0.7;
 }
 
-main>article:nth-of-type(1) h2 {
+#fotovannara h2 {
   color: var(--brown);
   font-size: 1.6em;
 }
 
-main>article:nth-of-type(1) p {
+#fotovannara p {
   line-height: 1.6;
 }
 
-main>article:nth-of-type(3) {
+#japansepopart {
+  grid-area: japansepopart;
   background: var(--blue);
   padding: var(--whitespace-m);
 }
@@ -178,16 +228,17 @@ main>article:nth-of-type(3) {
 * MARK: Section ...
 **************************/
 
-main>section {
+#kunstwerken {
+  grid-area: kunstwerken;
   background: var(--blue);
   padding: var(--whitespace-m);
 }
 
-main>section h2 {
+#kunstwerken h2 {
   color: var(--brown);
 }
 
-main>section ul {
+#kunstwerken ul {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5em;
@@ -196,7 +247,7 @@ main>section ul {
   margin: 0;
 }
 
-main>section li article {
+#kunstwerken li article {
   max-width: 24em;
   margin: auto;
   padding: 1em;
@@ -205,29 +256,29 @@ main>section li article {
   gap: 0.5em;
 }
 
-main>section li img {
+#kunstwerken li img {
   width: 100%;
   height: auto;
 }
 
-main>section li:nth-of-type(2) article {
+#kunstwerken li:nth-of-type(2) article {
   background: var(--sand);
 }
 
-main>section li:nth-of-type(3) article {
+#kunstwerken li:nth-of-type(3) article {
   background: var(--cream);
 }
 
-main>section li h3 {
+#kunstwerken li h3 {
   color: var(--red);
   margin-bottom: 0;
 }
 
-main>section li p {
+#kunstwerken li p {
   margin-top: 0;
 }
 
-main>section li a {
+#kunstwerken li a {
   font-weight: bold;
 }
 
@@ -239,23 +290,154 @@ main>section li a {
 @media (width > 40em) {
   main {
     grid-template-columns: 15fr 19fr;
+    grid-template-areas:
+      "fotovannara biografie"
+      "japansepopart japansepopart"
+      "kunstwerken kunstwerken";
   }
 
-  main>article:nth-of-type(1) {
-    grid-column: 1;
-    grid-row: 1;
-  }
 
-  main>article:nth-of-type(2) {
-    grid-column: 2;
-  }
-
-  main>article:nth-of-type(3),
-  main>section {
-    grid-column: 1 / -1;
-  }
-
-  main>section ul {
+#kunstwerken ul {
     grid-template-columns: repeat(auto-fit, minmax(16em, 1fr));
   }
+}
+
+/* FORM */
+
+
+/**************************
+* MARK: Form
+**************************/
+
+form {
+  max-width: 30em;
+  margin: 2em auto;
+  text-align: left;
+  color: var(--brown);
+}
+
+label {
+  display: grid;
+  gap: .25em;
+  margin-block-end: 1em;
+}
+
+label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: baseline;
+  gap: .5em;
+  margin-block-end: 1em;
+}
+
+input,
+textarea {
+  font: inherit;
+  padding: .7em;
+  border: 1px solid var(--highlight-invalid);
+  background: var(--white);
+  color: var(--brown);
+}
+
+textarea {
+  field-sizing: content;
+  min-height: 10lh;
+  padding: 1em;
+  caret-color: var(--red);
+}
+
+fieldset {
+  border: none;
+  padding: 1em;
+  background: var(--bg-invalid);
+  margin-block-end: 1em;
+color: var(--brown);
+}
+
+legend {
+  background: inherit;
+  width: 100%;
+  margin: 0 -1em;
+  padding: .5em 1em 0;
+  font-weight: bold;
+}
+
+/* Focus en hover */
+
+input:focus,
+textarea:focus,
+button:focus {
+  outline: .2em solid var(--highlight-invalid);
+  outline-offset: .2em;
+}
+
+input:hover,
+textarea:hover,
+button:hover {
+  outline: .2em solid var(--red);
+  outline-offset: .2em;
+}
+
+/* Valid en invalid */
+
+input:valid,
+textarea:valid {
+  border: 1px solid var(--highlight-valid);
+}
+
+input:valid:focus,
+textarea:valid:focus {
+  outline: .2em solid var(--highlight-valid);
+}
+
+fieldset:valid {
+  background: var(--bg-valid);
+}
+
+/* Button */
+
+button {
+  background: var(--red);
+  color: var(--white);
+  border: none;
+  border-radius: 2em;
+  padding: .8em 2em;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.1em;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--brown);
+  color: var(--white);
+}
+
+.contact-button {
+  position: fixed;
+  bottom: var(--whitespace-s);
+  right: var(--whitespace-s);
+  z-index: 5;
+
+  background: var(--red);
+  color: var(--white);
+  padding: .8em 1.2em;
+  border-radius: 2em;
+  text-decoration: none;
+}
+
+#contact {
+  scroll-margin-top: 2em;
+}
+
+.skiplink {
+  position: absolute;
+  top: -5em;
+  left: 1em;
+  background: var(--brown);
+  color: var(--white);
+  padding: 1em;
+  z-index: 20;
+}
+
+.skiplink:focus {
+  top: 1em;
 }
